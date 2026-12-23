@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Prince's web studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Portfolio website for Prince, a young web designer. Visitors spin a 3D shape by touch, watch animated AI helper scenes, tilt service cards and write a project brief to copy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* layout: name-led hero beside a touchable 3D object, then agents, services, about, brief */
+:root{--bg:#0b1020;--fg:#eef1fb;--mut:#a3adc8;--card:#141b31;--line:#27314f;--acc:#7f97ff;--on:#0b1020;--sun:#ffb21e;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Manrope',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--b)}
+main{max-width:1040px;margin:auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,13vw,6.5rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:8px}h3{font-size:1.2rem}
+p{margin:8px 0;max-width:60ch}.mut{color:var(--mut)}
+nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+nav a{color:var(--fg);text-decoration:none;font-weight:700}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center;gap:16px;padding-block:32px}
+.hero>*{min-width:0}
+#orb{width:100%;aspect-ratio:1;max-width:480px;margin:auto;display:block;touch-action:none;cursor:grab}
+.btn{display:inline-block;background:var(--acc);color:var(--on);border:0;border-radius:99px;padding:12px 22px;font:700 1rem var(--b);text-decoration:none;cursor:pointer}
+section{padding-block:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;transition:transform .15s;touch-action:pan-y}
+.card canvas{width:100%;aspect-ratio:4/3;display:block;margin-bottom:12px;border-radius:8px;background:var(--bg)}
+.joke{border-block:1px solid var(--line);font:800 clamp(1.4rem,5vw,2.1rem)/1.2 var(--d)}
+.joke span{color:var(--acc)}
+form{display:grid;gap:12px;max-width:520px}
+label{font-weight:700;display:grid;gap:4px}
+input,select,textarea{width:100%;font:16px var(--b);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#out{white-space:pre-wrap}
+</style>
+<main>
+<nav><a href="#top">Prince.</a><span><a href="#agents">Agents</a> &nbsp; <a href="#services">Services</a> &nbsp; <a href="#hire">Hire me</a></span></nav>
+<header class="hero" id="top">
+ <div>
+  <h1>Hi, I'm Prince.</h1>
+  <p>I'm learning to build websites that feel alive, for shops, coaching classes, creators and more. I'm 16, and I sweat the details other people skip.</p>
+  <p><a class="btn" href="#hire">Start a project</a></p>
+ </div>
+ <div><canvas id="orb" aria-label="3D shape. Drag to spin it."></canvas><p class="mut" style="text-align:center;margin:auto">Drag it. Flick it. Tap it.</p></div>
+</header>
+
+<section id="agents"><h2>My AI helper crew</h2><p class="mut">The kinds of AI agents I can show in your project. Tap one to speed it up.</p>
+<div class="grid">
+ <article class="card tilt"><canvas data-s="chat"></canvas><h3>Chat agent</h3><p class="mut">Answers common visitor questions.</p></article>
+ <article class="card tilt"><canvas data-s="code"></canvas><h3>Code agent</h3><p class="mut">Helps draft and check code.</p></article>
+ <article class="card tilt"><canvas data-s="design"></canvas><h3>Design agent</h3><p class="mut">Tries layouts and colours quickly.</p></article>
+ <article class="card tilt"><canvas data-s="data"></canvas><h3>Data agent</h3><p class="mut">Turns numbers into clear charts.</p></article>
+</div></section>
+
+<section id="services"><h2>What I can make for you</h2>
+<div class="grid">
+ <article class="card tilt"><h3>Business website</h3><p>A clean site that works on every phone.</p></article>
+ <article class="card tilt"><h3>Portfolio page</h3><p>Your work, shown properly, with smooth motion.</p></article>
+ <article class="card tilt"><h3>3D and animation</h3><p>Touchable pieces that make visitors stay longer.</p></article>
+</div></section>
+
+<section class="joke">Relationship status: <span>single.</span><br>So your project gets all my attention.</section>
+
+<section><h2>About me</h2><p>I'm a Class 10 student who is learning to build for the web. You deal directly with me, you see drafts early, and we fix things until they feel right.</p></section>
+
+<section id="hire"><h2>Tell me your idea</h2><p class="mut">Fill this in, copy the message, and email it to me. I reply between 3 pm and 11 pm IST. Real enquiries only, please.</p>
+<p><b id="em" style="user-select:all;overflow-wrap:anywhere">egxsenpaii@gmail.com</b> <button type="button" class="btn" id="ce">Copy email</button></p>
+<form id="f">
+ <label>Your name or business<input id="n" required></label>
+ <label>What do you need?<select id="t"><option>Business website</option><option>Portfolio page</option><option>3D and animation</option><option>Something else</option></select></label>
+ <label>Your idea<textarea id="i" rows="4" required></textarea></label>
+ <button class="btn">Copy my message</button>
+ <p id="out" role="status"></p>
+</form></section>
+</main>
+<script>
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);return[x,r.width,r.height]}
+
+const orb=document.getElementById('orb'),P=1.618;
+const V=[[-1,P,0],[1,P,0],[-1,-P,0],[1,-P,0],[0,-1,P],[0,1,P],[0,-1,-P],[0,1,-P],[P,0,-1],[P,0,1],[-P,0,-1],[-P,0,1]];
+const E=[];V.forEach((a,i)=>V.forEach((b,j)=>{if(j>i&&Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])-2)<.1)E.push([i,j])}));
+let ax=.4,ay=.6,vx=0,vy=calm?0:.006,drag=null,pop=0;
+orb.onpointerdown=e=>{drag=[e.clientX,e.clientY];pop=1;orb.setPointerCapture(e.pointerId)};
+orb.onpointermove=e=>{if(!drag)return;vy=(e.clientX-drag[0])*.008;vx=(e.clientY-drag[1])*.008;ay+=vy;ax+=vx;drag=[e.clientX,e.clientY]};
+orb.onpointerup=orb.onpointercancel=()=>drag=null;
+function drawOrb(t){const[x,w,h]=fit(orb);if(!drag){ax+=vx;ay+=vy;vx*=.95;vy=vy*.98+(calm?0:.00012)}pop*=.92;
+ const pr=p=>{let[a,b,c]=p;[a,c]=[a*Math.cos(ay)+c*Math.sin(ay),c*Math.cos(ay)-a*Math.sin(ay)];[b,c]=[b*Math.cos(ax)-c*Math.sin(ax),b*Math.sin(ax)+c*Math.cos(ax)];const k=5/(5-c*.8),s=w*.17*(1+pop*.15);return[w/2+a*k*s,h/2+b*k*s,c]};
+ const Q=V.map(pr);x.lineWidth=2;x.strokeStyle=css('--acc');
+ E.forEach(([i,j])=>{x.globalAlpha=Math.max(.15,.6+(Q[i][2]+Q[j][2])*.18);x.beginPath();x.moveTo(Q[i][0],Q[i][1]);x.lineTo(Q[j][0],Q[j][1]);x.stroke()});
+ x.globalAlpha=1;x.fillStyle=css('--sun');Q.forEach(q=>{x.beginPath();x.arc(q[0],q[1],Math.max(3,6+q[2]*2),0,7);x.fill()});
+ x.fillStyle=css('--fg');x.textAlign='center';x.textBaseline='middle';x.font='800 '+w*.09+'px Bricolage Grotesque, sans-serif';x.fillText('P'.slice(0,1),w/2,h/2)}
+
+const S=[...document.querySelectorAll('canvas[data-s]')];
+function scene(c,t){const[x,w,h]=fit(c),a=css('--acc'),s=css('--sun'),m=css('--line'),k=c.dataset.s,T=calm?2:(c.t=(c.t||0)+(t-(c.p||t))/1000*(t<(c.fast||0)?3:1));c.p=t;
+ const box=(X,Y,W,H,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(X,Y,W,H,6);x.fill()};
+ const bot=(X,Y)=>{Y+=Math.sin(T*3)*4;box(X-20,Y-16,40,32,a);x.fillStyle=css('--card');const e=(T%3<.15)?1:6;x.fillRect(X-11,Y-5,6,e);x.fillRect(X+5,Y-5,6,e);x.fillStyle=s;x.fillRect(X-2,Y-26,4,10)};
+ bot(32,h-30);
+ if(k==='chat'){const n=Math.floor(T%4);if(n>0)box(12,14,w*.55,22,m);if(n>1)box(w*.35,44,w*.55,22,a);for(let i=0;i<3;i++)box(68+i*16,h-34+Math.sin(T*6-i)*4,9,9,s)}
+ if(k==='code'){for(let i=0;i<5;i++){const p=Math.max(0,Math.min(1,(T%4)*1.6-i*.6));box(14+(i%3)*14,12+i*18,w*(.3+(i*7%4)*.1)*p,8,i%2?s:a)}}
+ if(k==='design'){const n=Math.floor(T/1.5)%3,L=[[.08,.1,.84,.25],[.08,.1,.4,.5],[.52,.1,.4,.5]];box(w*L[n][0],h*L[n][1],w*L[n][2],h*L[n][3],a);for(let i=0;i<3;i++)box(w*(.3+i*.22),h*.68,w*.18,h*.2,(i===n)?s:m)}
+ if(k==='data'){for(let i=0;i<6;i++){const v=h*(.25+.25*(1+Math.sin(T*1.5+i))*.8);box(66+i*(w-80)/6,h-12-v,(w-80)/8,v,i===5?s:a)}}
+
+S.forEach(c=>c.parentElement.addEventListener('pointerdown',()=>c.fast=performance.now()+2000));
+function loop(t){drawOrb(t);S.forEach(c=>scene(c,t));requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+document.querySelectorAll('.tilt').forEach(el=>{const move=e=>{const r=el.getBoundingClientRect();el.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*16}deg)`},end=()=>el.style.transform='';
+ if(calm)return;el.onpointermove=el.onpointerdown=move;el.onpointerleave=el.onpointerup=el.onpointercancel=end});
+
+document.getElementById('ce').onclick=e=>{const el=document.getElementById('em'),sel=()=>getSelection().selectAllChildren(el);navigator.clipboard?navigator.clipboard.writeText(el.textContent).then(()=>e.target.textContent='Copied',sel):sel()};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=id=>document.getElementById(id).value,o=document.getElementById('out');
+ const msg=`Hi Prince, I'm ${v('n')}.\nI need: ${v('t')}.\n${v('i')}`;
+ const fail=()=>{o.textContent='Select and copy this:\n\n'+msg;getSelection().selectAllChildren(o)};
+ navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>o.textContent='Copied. Now email it to egxsenpaii@gmail.com.',fail):fail()};
+</script>
+</html>
